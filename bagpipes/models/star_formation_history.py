@@ -151,6 +151,7 @@ class star_formation_history:
 
         self.luminosity_weighted_age = np.sum(self.live_frac_grid*self.ceh.grid*config.luminosity_weights*config.age_sampling)
         self.luminosity_weighted_age /= np.sum(self.live_frac_grid*self.ceh.grid*config.luminosity_weights)
+        self.luminosity_weighted_age /= 1.e9
 
         self.mass_weighted_zmet = np.sum(self.live_frac_grid*self.ceh.grid,
                                          axis=1)

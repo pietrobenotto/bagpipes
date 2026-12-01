@@ -37,7 +37,7 @@ def plot_sfh_posterior(fit, show=False, save=True, colorscheme="bw",logScale=Fal
 
 
 def add_sfh_posterior(fit, ax, colorscheme="bw", z_axis=True, zorder=4,
-                      label=None, logScale=False, zvals=[0, 0.5, 1, 2, 4, 10]):
+                      label=None, logScale=False, zvals=[0, 0.5, 1, 2, 4, 10], fontsize=10):
 
     color1 = "black"
     color2 = "gray"
@@ -78,9 +78,16 @@ def add_sfh_posterior(fit, ax, colorscheme="bw", z_axis=True, zorder=4,
     # Plot the SFH
     x = fit.posterior.sfh.ages*10**-9 #Gyr
 
-    ax.plot(x, post[:, 1], color=color1, zorder=zorder+1)
+    if isinstance(zorder, tuple):
+        zord_f = zorder[0]
+        zord_l = zorder[1]
+    else:
+        zord_f = zorder
+        zord_l = zorder+1
+
+    ax.plot(x, post[:, 1], color=color1, zorder=zord_l)
     ax.fill_between(x, post[:, 0], post[:, 2], color=color2,
-                    alpha=alpha, zorder=zorder, lw=0, label=label)
+                    alpha=alpha, zorder=zord_f, lw=0, label=label)
 
     ax.set_ylim(0., np.max([ax.get_ylim()[1], 1.1*np.max(post[:, 2])]))
 
@@ -100,15 +107,15 @@ def add_sfh_posterior(fit, ax, colorscheme="bw", z_axis=True, zorder=4,
         #ax.set_xlim(left=1.e-3)
 
     # Set axis labels
-    ax.tick_params(axis='both', which='major', labelsize=10)
+    ax.tick_params(axis='both', which='major', labelsize=fontsize)
 
     if tex_on:
-        ax.set_ylabel("$\\mathrm{SFR\\ \\ [M_\\odot\\ \\mathrm{yr}^{-1}]}$",fontsize=10)
-        ax.set_xlabel("$\\mathrm{Lookback\\ time\\ \\ [Gyr]}$",fontsize=10)
+        ax.set_ylabel("$\\mathrm{SFR\\ \\ [M_\\odot\\ \\mathrm{yr}^{-1}]}$",fontsize=fontsize)
+        ax.set_xlabel("$\\mathrm{Lookback\\ time\\ \\ [Gyr]}$",fontsize=fontsize)
 
     else:
-        ax.set_ylabel("SFR / M_sol yr^-1",fontsize=10)
-        ax.set_xlabel("Lookback time / Gyr",fontsize=10)
+        ax.set_ylabel("SFR / M_sol yr^-1",fontsize=fontsize)
+        ax.set_xlabel("Lookback time / Gyr",fontsize=fontsize)
 
     if z_axis and not logScale:
         return ax2

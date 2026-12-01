@@ -34,28 +34,35 @@ def plot_sfh(sfh, show=True, save=False):
 
 
 def add_sfh(sfh, ax, zorder=4, color="black", z_axis=True, lw=2,
-            zvals=[0, 0.5, 1, 2, 4, 10], alpha=1, ls="-", label=None):
+            zvals=[0, 0.5, 1, 2, 4, 10], alpha=1, ls="-", label=None, logScale=False):
     """ Creates a plot of sfr(t) for a given star-formation history. """
 
     # Plot the sfh
-    ax.plot((sfh.age_of_universe - sfh.ages)*10**-9, sfh.sfh,
+    ax.plot(sfh.ages*10**-9, sfh.sfh,
             color=color, zorder=zorder, lw=lw, alpha=alpha, ls=ls, label=label)
 
     # Set limits
-    ax.set_xlim(sfh.age_of_universe*10**-9, 0.)
+    if logScale:
+        ax.set_xlim(0.003,sfh.age_of_universe*10**-9) #5Myr
+        ax.set_xscale("log")
+    else:
+        ax.set_xlim(0,sfh.age_of_universe*10**-9)
+
     ax.set_ylim(bottom=0.)
 
     # Add redshift axis along the top
-    if z_axis:
+    if z_axis and not logScale:
         z_axis = add_z_axis(ax, zvals=zvals)
+        z_axis.set_xlim(z_axis.get_xlim()[::-1])
 
     # Add labels
     if tex_on:
         ax.set_ylabel("$\\mathrm{SFR\\ /\\ M_\\odot\\ \\mathrm{yr}^{-1}}$")
-        ax.set_xlabel("$\\mathrm{Age\\ of\\ Universe\\ /\\ Gyr}$")
+        ax.set_xlabel("$\\mathrm{Lookback\\ time\\ /\\ Gyr}$")
 
     else:
         ax.set_ylabel("SFR / M_sol yr^-1")
-        ax.set_xlabel("Age of Universe / Gyr")
+        ax.set_xlabel("Lookback time / Gyr")
 
-    return z_axis
+    if z_axis and not logScale:
+        return z_axis
