@@ -89,7 +89,7 @@ class star_formation_history:
     # Quantities derived from the SFH, these are only calculated when
     # first accessed after each update, as they are not needed for fitting
     derived_quantities = ("stellar_mass", "formed_mass", "sfr", "ssfr",
-                          "nsfr", "mass_weighted_age", "luminosity_weighted_age", "tform", 
+                          "nsfr", "mass_weighted_age", "age_50_mass","luminosity_weighted_age", "tform", 
                           "tquench", "mass_weighted_zmet")
 
     def __getattr__(self, name):
